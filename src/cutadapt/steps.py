@@ -66,8 +66,8 @@ class HasStatistics(ABC):
 
 class HasFilterStatistics(ABC):
     @abstractmethod
-    def filtered(self) -> int:
-        """Return number of filtered reads or read pairs"""
+    def filtered(self) -> Optional[int]:
+        """Return the number of filtered reads or read pairs, or None if disabled."""
 
     @abstractmethod
     def descriptive_identifier(self) -> str:
@@ -416,8 +416,8 @@ class Demultiplexer(SingleEndStep, HasStatistics, HasFilterStatistics):
     def get_statistics(self) -> ReadLengthStatistics:
         return self._statistics
 
-    def filtered(self) -> int:
-        return self._filtered
+    def filtered(self) -> Optional[int]:
+        return self._filtered if self._untrimmed_writer is None else None
 
 
 class PairedDemultiplexer(PairedEndStep, HasStatistics, HasFilterStatistics):
@@ -500,8 +500,8 @@ class PairedDemultiplexer(PairedEndStep, HasStatistics, HasFilterStatistics):
     def get_statistics(self) -> ReadLengthStatistics:
         return self._statistics
 
-    def filtered(self) -> int:
-        return self._filtered
+    def filtered(self) -> Optional[int]:
+        return self._filtered if self._untrimmed_writer is None else None
 
 
 class CombinatorialDemultiplexer(PairedEndStep, HasStatistics):
