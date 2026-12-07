@@ -158,8 +158,9 @@ class Statistics:
         if isinstance(step, HasStatistics):
             self.read_length_statistics += step.get_statistics()
         if isinstance(step, HasFilterStatistics):
-            name = step.descriptive_identifier()
-            self.filtered[name] = step.filtered()
+            count = step.filtered()
+            if count is not None:
+                self.filtered[step.descriptive_identifier()] = count
 
     def _collect_modifier(self, m) -> None:
         if isinstance(m, PairedAdapterCutter):
